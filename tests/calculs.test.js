@@ -1,0 +1,3 @@
+import {test} from 'node:test';import assert from 'node:assert/strict';import {saleTotal,purchaseGoods,purchaseFees,amount} from '../src/data.js';
+test('vente multiligne',()=>assert.equal(saleTotal({items:[{quantity:1,price:100},{quantity:1,price:500},{quantity:2,price:300}]}),1200));
+test('ravitaillement et frais sans double comptage',()=>{let p={type:'purchase',items:[{quantity:1,price:5000},{quantity:2,price:5000},{quantity:1,price:8000},{quantity:1,price:4000}],fees:[{amount:2000},{amount:1000}]};assert.equal(purchaseGoods(p),27000);assert.equal(purchaseFees(p),3000);assert.equal(amount(p),30000);assert.equal(35000-amount(p),5000)});
