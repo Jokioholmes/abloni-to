@@ -33,18 +33,16 @@ echo "== 3/6 ressources (aapt2 compile) =="
 echo "== 4/6 manifest (aapt2 link) =="
 "$AAPT2" link -o "$OUT/app-unsigned.apk" -I "$ANDROID_JAR" \
   --manifest AndroidManifest.xml -R "$OUT/res.zip" \
-  --min-sdk-version 21 --target-sdk-version 33
+  --min-sdk-version 21 --target-sdk-version 33 \
+  --version-code 2 --version-name 1.1
 
-echo "== 5/6 assemblage =="
-python3 - <<'PY'
-import zipfile, os
-src='out/app-unsigned.apk'; dst='out/app-with-dex.apk'
-with zipfile.ZipFile(src) as zin, zipfile.ZipFile(dst,'w',zipfile.ZIP_DEFLATED) as zout:
-    for item in zin.infolist():
-        zout.writestr(item, zin.read(item.filename))
-    zout.write('out/classes.dex','classes.dex')
-print('APK assemblé:', dst, os.path.getsize(dst), 'octets')
-PY
+echo "== 5/6 assemblage (append zip, préserve l'alignement de resources.arsc) =="
+cd "$OUT"
+rm -f app-with-dex.apk
+cp app-unsigned.apk app-with-dex.apk
+zip -X -q app-with-dex.apk classes.dex
+cd "$OLDPWD"
+ls -la "$OUT/app-with-dex.apk"
 
 echo "== 6/6 signature (apksigner, v1+v2+v3) =="
 if [ ! -f keystore.jks ]; then
