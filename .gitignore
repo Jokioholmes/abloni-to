@@ -7,4 +7,3 @@ apk-build/platforms/
 apk-build/out/
 apk-build/res/
 apk-build/keystore.jks
-*.apk
