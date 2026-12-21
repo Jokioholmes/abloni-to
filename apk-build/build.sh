@@ -31,10 +31,19 @@ echo "== 3/6 ressources (aapt2 compile) =="
 "$AAPT2" compile --dir res -o "$OUT/res.zip"
 
 echo "== 4/6 manifest (aapt2 link) =="
+# Site embarqué dans l'APK : l'application fonctionne 100 % hors connexion.
+# (Les assets sont ajoutés en étape 5 par append zip — aapt2 -A produirait
+# un resources.arsc désaligné, refusé par Android à l'installation.)
+rm -rf assets
+mkdir -p assets/src
+cp /home/user/abloni-to/index.html /home/user/abloni-to/icon.svg \
+   /home/user/abloni-to/icon-192.png /home/user/abloni-to/icon-512.png \
+   /home/user/abloni-to/manifest.webmanifest /home/user/abloni-to/sw.js assets/
+cp /home/user/abloni-to/src/*.js /home/user/abloni-to/src/*.css assets/src/
 "$AAPT2" link -o "$OUT/app-unsigned.apk" -I "$ANDROID_JAR" \
   --manifest AndroidManifest.xml -R "$OUT/res.zip" \
   --min-sdk-version 21 --target-sdk-version 33 \
-  --version-code 2 --version-name 1.1
+  --version-code 3 --version-name 1.2
 
 echo "== 5/6 assemblage (append zip, préserve l'alignement de resources.arsc) =="
 cd "$OUT"
@@ -42,6 +51,7 @@ rm -f app-with-dex.apk
 cp app-unsigned.apk app-with-dex.apk
 zip -X -q app-with-dex.apk classes.dex
 cd "$OLDPWD"
+zip -X -q "$OUT/app-with-dex.apk" $(find assets -type f)
 ls -la "$OUT/app-with-dex.apk"
 
 echo "== 6/6 signature (apksigner, v1+v2+v3) =="
