@@ -1,3 +1,10 @@
 node_modules/
 .DS_Store
 *.log
+.venv-apk/
+apk-build/tools/
+apk-build/platforms/
+apk-build/out/
+apk-build/res/
+apk-build/keystore.jks
+*.apk
