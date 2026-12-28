@@ -1,6 +1,7 @@
 import { HashRouter, Route, Routes } from 'react-router';
 import { Layout } from '../components/layout/Layout';
 import { RouteFocus } from '../components/layout/RouteFocus';
+import { Reports } from '../pages/Reports';
 import { Home } from '../pages/Home';
 import { Edit } from '../pages/Edit';
 import { History } from '../pages/History';
@@ -18,7 +19,7 @@ export function App() {
         <Route element={<Layout />}>
           <Route index element={<Home />} />
           <Route path="historique" element={<History />} />
-          <Route path="bilans" element={<Placeholder title="Bilans" />} />
+          <Route path="bilans" element={<Reports />} />
           <Route path="reglages" element={<Placeholder title="Réglages" />} />
           <Route path="achat" element={<NewPurchase />} />
           <Route path="depense" element={<NewExpense />} />

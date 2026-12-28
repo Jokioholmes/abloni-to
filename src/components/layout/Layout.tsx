@@ -18,14 +18,14 @@ export function Layout() {
   const sheet = useRef<HTMLDialogElement>(null);
 
   return (
-    <div className="min-h-dvh lg:pl-60">
+    <div className="min-h-dvh lg:pl-60 print:pl-0">
       <main className="mx-auto max-w-3xl px-4 pt-6 pb-32 lg:px-8 lg:pb-8">
         <Outlet />
       </main>
 
       <nav
         aria-label="Navigation principale"
-        className="fixed inset-x-0 bottom-0 grid grid-cols-5 items-center gap-1 border-t border-selected bg-surface px-2 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] lg:inset-y-0 lg:right-auto lg:flex lg:w-60 lg:flex-col lg:items-stretch lg:border-t-0 lg:border-r lg:p-4"
+        className="print:!hidden fixed inset-x-0 bottom-0 grid grid-cols-5 items-center gap-1 border-t border-selected bg-surface px-2 pt-2 pb-[max(8px,env(safe-area-inset-bottom))] lg:inset-y-0 lg:right-auto lg:flex lg:w-60 lg:flex-col lg:items-stretch lg:border-t-0 lg:border-r lg:p-4"
       >
         <Link to="/" className="mb-6 hidden px-4 text-xl font-bold text-action lg:block">
           ABLONI-To
