@@ -11,13 +11,13 @@ export function NewSale() {
   const count = sale.items.reduce((total, item) => total + item.quantity, 0);
 
   return (
-    <div className="min-h-dvh pb-40 lg:grid lg:grid-cols-[1fr_20rem] lg:pb-0">
+    <div className="min-h-dvh pb-60 lg:grid lg:grid-cols-[1fr_20rem] lg:pb-0">
       <main className="px-4 pt-4 lg:px-8">
         <header className="flex flex-wrap items-center gap-2">
           <Link to="/" aria-label="Retour à l’accueil" className="flex size-12 items-center justify-center text-2xl">
             ←
           </Link>
-          <h1 className="flex-1 text-2xl font-bold">Vente</h1>
+          <h1 tabIndex={-1} className="flex-1 text-2xl font-bold">Vente</h1>
           <input
             type="date"
             aria-label="Date de la vente"
@@ -27,6 +27,11 @@ export function NewSale() {
             className="h-12 rounded-lg border border-field bg-surface px-3"
           />
         </header>
+        {sale.date !== today() && (
+          <p className="mt-2 rounded-lg bg-surface p-3 text-sm font-semibold text-warning">
+            Attention : la date n’est pas celle d’aujourd’hui.
+          </p>
+        )}
 
         <ul className="mt-4 grid grid-cols-2 items-start gap-3 sm:grid-cols-3">
           {categories.map((category) => (
@@ -52,6 +57,7 @@ export function NewSale() {
             </li>
           ))}
         </ul>
+        <Toast notice={sale.notice} onUndo={sale.undo} />
         <p className="flex items-baseline justify-between gap-2 lg:mt-4">
           <span className="text-muted">{count} {count > 1 ? 'articles' : 'article'}</span>
           <strong className="text-4xl">{money(sale.total)}</strong>
@@ -67,7 +73,6 @@ export function NewSale() {
         </button>
       </aside>
 
-      <Toast notice={sale.notice} onUndo={sale.undo} />
     </div>
   );
 }

@@ -9,10 +9,21 @@ export interface Notice {
   undoId?: string;
 }
 
+const DRAFT = 'abloni-to:vente';
+
+// Brouillon : un retour arrière involontaire ne doit pas vider le panier.
+function readDraft(): Cart {
+  try {
+    return JSON.parse(sessionStorage.getItem(DRAFT) ?? '{}') ?? {};
+  } catch {
+    return {};
+  }
+}
+
 const newId = () => crypto.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
 
 export function useSale() {
-  const [cart, setCart] = useState<Cart>({});
+  const [cart, setCart] = useState<Cart>(readDraft);
   const [prices, setPrices] = useState<Record<string, number>>({});
   const [date, setDate] = useState(today);
   const [saving, setSaving] = useState(false);
@@ -25,13 +36,17 @@ export function useSale() {
   }, []);
 
   useEffect(() => {
-    if (!notice) return;
-    const timer = setTimeout(() => setNotice(null), 8000);
-    return () => clearTimeout(timer);
-  }, [notice]);
+    try {
+      sessionStorage.setItem(DRAFT, JSON.stringify(cart));
+    } catch {
+      // Sans stockage de session, la vente reste utilisable.
+    }
+  }, [cart]);
 
   const changeQuantity = useCallback(
-    (category: string, step: 1 | -1) =>
+    (category: string, step: 1 | -1) => {
+      // Le message reste jusqu'à la vente suivante : « Annuler » n'est pas chronométré.
+      setNotice(null);
       setCart((current) => {
         const line = current[category];
         const quantity = (line?.quantity ?? 0) + step;
@@ -39,7 +54,8 @@ export function useSale() {
         if (quantity < 1) delete next[category];
         else next[category] = { quantity, price: line?.price ?? String(prices[category] ?? '') };
         return next;
-      }),
+      });
+    },
     [prices],
   );
 
@@ -54,7 +70,7 @@ export function useSale() {
 
   const lines = Object.values(cart).filter((line) => line !== undefined);
   const items = toItems(cart);
-  const ready = lines.length > 0 && lines.every(hasValidPrice) && date !== '';
+  const ready = lines.length > 0 && lines.every(hasValidPrice) && date !== '' && date <= today();
 
   async function save() {
     if (!ready || saving) return;
@@ -64,9 +80,10 @@ export function useSale() {
       await saveRecord({ id, type: 'sale', date, createdAt: new Date().toISOString(), items });
       setPrices((current) => ({ ...current, ...Object.fromEntries(items.map((item) => [item.category, item.price])) }));
       setCart({});
+      setDate(today());
       setNotice({ message: 'Vente enregistrée.', undoId: id });
     } catch {
-      setNotice({ message: 'Vente non enregistrée. Libérez de l’espace puis réessayez.' });
+      setNotice({ message: 'Vente non enregistrée. Vos articles sont conservés, réessayez.' });
     } finally {
       setSaving(false);
     }

@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes } from 'react-router';
 import { Layout } from '../components/layout/Layout';
+import { RouteFocus } from '../components/layout/RouteFocus';
 import { NewSale } from '../pages/NewSale';
 import { Placeholder } from '../pages/Placeholder';
 
@@ -7,6 +8,7 @@ import { Placeholder } from '../pages/Placeholder';
 export function App() {
   return (
     <HashRouter>
+      <RouteFocus />
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Placeholder title="Accueil" />} />
