@@ -5,9 +5,10 @@ import { Toast } from '../components/ui/Toast';
 import { today } from '../domain/dates';
 import { money } from '../domain/money';
 import { useExpense } from '../hooks/useExpense';
+import type { Expense } from '../types/record';
 
-export function NewExpense() {
-  const expense = useExpense();
+export function NewExpense({ original }: { original?: Expense }) {
+  const expense = useExpense(original);
   const { draft, errors } = expense;
   const [form, setForm] = useState<HTMLFormElement | null>(null);
 
@@ -20,7 +21,7 @@ export function NewExpense() {
 
   return (
     <form ref={setForm} onSubmit={submit} noValidate className="grid gap-4">
-      <h1 tabIndex={-1} className="text-2xl font-bold">Dépense</h1>
+      <h1 tabIndex={-1} className="text-2xl font-bold">{original ? 'Modifier la dépense' : 'Dépense'}</h1>
 
       <Field label="Montant (F CFA)" inputMode="numeric" value={draft.amount} error={errors.amount} onChange={(event) => expense.set({ amount: event.target.value.replace(/\D/g, '') })} />
 

@@ -1,18 +1,22 @@
 import { useState } from 'react';
+import { useNavigate } from 'react-router';
+import { purchaseDraft } from '../domain/drafts';
 import { categories } from '../data/categories';
 import { today } from '../domain/dates';
 import { newId } from '../domain/id';
 import { type FeeDraft, type LotDraft, type PurchaseDraft, draftSpent, purchaseErrors, toPurchase } from '../domain/purchase';
 import { deleteRecord, saveRecord } from '../services/db';
+import type { Purchase } from '../types/record';
 import { useDraft } from './useDraft';
 import type { Notice } from './useSale';
 
 const newLot = (): LotDraft => ({ key: newId(), category: categories[0], name: '', quantity: '1', price: '', units: '' });
 const empty = (): PurchaseDraft => ({ cash: '', place: '', description: '', lots: [newLot()], fees: [] });
 
-export function usePurchase() {
-  const [draft, setDraft] = useDraft('abloni-to:achat', empty);
-  const [date, setDate] = useState(today);
+export function usePurchase(original?: Purchase) {
+  const navigate = useNavigate();
+  const [draft, setDraft] = useDraft(original ? null : 'abloni-to:achat', original ? () => purchaseDraft(original) : empty);
+  const [date, setDate] = useState(original?.date ?? today);
   const [submitted, setSubmitted] = useState(false);
   const [saving, setSaving] = useState(false);
   const [notice, setNotice] = useState<Notice | null>(null);
@@ -30,9 +34,14 @@ export function usePurchase() {
     setSubmitted(true);
     if (saving || Object.keys(purchaseErrors(draft)).length || !date || date > today()) return false;
     setSaving(true);
-    const id = newId();
+    const id = original?.id ?? newId();
     try {
-      await saveRecord(toPurchase(draft, id, date));
+      const record = toPurchase(draft, id, date);
+      await saveRecord(original ? { ...original, ...record, createdAt: original.createdAt } : record);
+      if (original) {
+        navigate('/historique', { replace: true, state: { message: 'Achat modifié.' } });
+        return true;
+      }
       setDraft(empty());
       setDate(today());
       setSubmitted(false);

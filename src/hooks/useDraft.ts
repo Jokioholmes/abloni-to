@@ -1,10 +1,10 @@
 import { useEffect, useState } from 'react';
 
 /** Saisie en cours conservée pour la session : un retour arrière involontaire ne la vide pas. */
-export function useDraft<T>(key: string, initial: () => T) {
+export function useDraft<T>(key: string | null, initial: () => T) {
   const [value, setValue] = useState<T>(() => {
     try {
-      const stored = sessionStorage.getItem(key);
+      const stored = key ? sessionStorage.getItem(key) : null;
       return stored ? (JSON.parse(stored) as T) : initial();
     } catch {
       return initial();
@@ -13,7 +13,7 @@ export function useDraft<T>(key: string, initial: () => T) {
 
   useEffect(() => {
     try {
-      sessionStorage.setItem(key, JSON.stringify(value));
+      if (key) sessionStorage.setItem(key, JSON.stringify(value));
     } catch {
       // Sans stockage de session, la saisie reste utilisable.
     }

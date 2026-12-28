@@ -5,3 +5,7 @@ export const today = (now = new Date()): string =>
     month: '2-digit',
     day: '2-digit',
   }).format(now);
+
+const longDate = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
+
+export const formatDate = (date: string): string => longDate.format(new Date(`${date}T00:00:00Z`));

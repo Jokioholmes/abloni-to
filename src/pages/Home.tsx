@@ -1,21 +1,11 @@
 import { Link } from 'react-router';
 import { WeekChart } from '../components/home/WeekChart';
-import { today } from '../domain/dates';
+import { formatDate, today } from '../domain/dates';
+import { describe, typeLabels } from '../domain/history';
 import { money } from '../domain/money';
 import { dayTotals, lastDays, latest, totalFor } from '../domain/summary';
 import { amountOf } from '../domain/totals';
 import { useRecords } from '../hooks/useRecords';
-import type { BusinessRecord } from '../types/record';
-
-const dateFormat = new Intl.DateTimeFormat('fr-FR', { weekday: 'long', day: 'numeric', month: 'long', timeZone: 'UTC' });
-const formatDate = (date: string) => dateFormat.format(new Date(`${date}T00:00:00Z`));
-
-const labels: Record<BusinessRecord['type'], string> = { sale: 'Vente', purchase: 'Achat', expense: 'Dépense' };
-
-function detail(record: BusinessRecord) {
-  if (record.type === 'expense') return record.category || record.description || '';
-  return record.items.map((item) => `${item.quantity} ${item.category}`).join(', ');
-}
 
 export function Home() {
   const { records, status, reload } = useRecords();
@@ -70,8 +60,8 @@ export function Home() {
                 {latest(records).map((record) => (
                   <li key={record.id} className="flex items-center justify-between gap-3 py-3">
                     <div className="min-w-0">
-                      <p className="font-semibold">{labels[record.type]}</p>
-                      <p className="truncate text-sm text-muted">{detail(record)}</p>
+                      <p className="font-semibold">{typeLabels[record.type]}</p>
+                      <p className="truncate text-sm text-muted">{describe(record)}</p>
                       <p className="text-sm text-muted">{formatDate(record.date)}</p>
                     </div>
                     <p className="shrink-0 font-bold">{money(amountOf(record))}</p>

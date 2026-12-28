@@ -19,7 +19,7 @@ export function LotFields({ lot, number, errors, onChange, onRemove }: Props) {
       <label className="col-span-2 text-sm text-muted">
         Article
         <select value={lot.category} onChange={(event) => onChange({ category: event.target.value })} className="mt-1 h-12 w-full rounded-lg border border-field bg-surface px-3 text-base text-ink">
-          {categories.map((category) => <option key={category}>{category}</option>)}
+          {[...new Set<string>([...categories, lot.category])].map((category) => <option key={category}>{category}</option>)}
         </select>
       </label>
       <Field label="Nombre de lots" inputMode="numeric" value={lot.quantity} error={errors[`${lot.key}.quantity`]} onChange={(event) => onChange({ quantity: digits(event.target.value) })} />

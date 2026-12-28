@@ -6,12 +6,13 @@ import { Toast } from '../components/ui/Toast';
 import { today } from '../domain/dates';
 import { money } from '../domain/money';
 import { usePurchase } from '../hooks/usePurchase';
+import type { Purchase } from '../types/record';
 
 const secondary = 'pressable min-h-12 rounded-lg border border-field bg-surface px-4 font-semibold';
 const digits = (value: string) => value.replace(/\D/g, '');
 
-export function NewPurchase() {
-  const purchase = usePurchase();
+export function NewPurchase({ original }: { original?: Purchase }) {
+  const purchase = usePurchase(original);
   const { draft, errors } = purchase;
   const form = useRef<HTMLFormElement>(null);
   const remaining = Number(draft.cash) - purchase.spent;
@@ -26,7 +27,7 @@ export function NewPurchase() {
 
   return (
     <form ref={form} onSubmit={submit} noValidate className="grid gap-6">
-      <h1 tabIndex={-1} className="text-2xl font-bold">Ravitaillement</h1>
+      <h1 tabIndex={-1} className="text-2xl font-bold">{original ? 'Modifier l’achat' : 'Ravitaillement'}</h1>
 
       <div className="grid gap-3">
         <Field label="Date" type="date" max={today()} value={purchase.date} error={errors.date} onChange={(event) => purchase.setDate(event.target.value)} />

@@ -2,6 +2,8 @@ import { HashRouter, Route, Routes } from 'react-router';
 import { Layout } from '../components/layout/Layout';
 import { RouteFocus } from '../components/layout/RouteFocus';
 import { Home } from '../pages/Home';
+import { Edit } from '../pages/Edit';
+import { History } from '../pages/History';
 import { NewExpense } from '../pages/NewExpense';
 import { NewPurchase } from '../pages/NewPurchase';
 import { NewSale } from '../pages/NewSale';
@@ -15,11 +17,14 @@ export function App() {
       <Routes>
         <Route element={<Layout />}>
           <Route index element={<Home />} />
-          <Route path="historique" element={<Placeholder title="Historique" />} />
+          <Route path="historique" element={<History />} />
           <Route path="bilans" element={<Placeholder title="Bilans" />} />
           <Route path="reglages" element={<Placeholder title="Réglages" />} />
           <Route path="achat" element={<NewPurchase />} />
           <Route path="depense" element={<NewExpense />} />
+          {['vente/:id', 'achat/:id', 'depense/:id'].map((path) => (
+            <Route key={path} path={path} element={<Edit />} />
+          ))}
         </Route>
         <Route path="vente" element={<NewSale />} />
       </Routes>
