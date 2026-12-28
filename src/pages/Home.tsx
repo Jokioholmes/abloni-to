@@ -2,7 +2,7 @@ import { Link } from 'react-router';
 import { WeekChart } from '../components/home/WeekChart';
 import { today } from '../domain/dates';
 import { money } from '../domain/money';
-import { lastDays, latest, totalFor } from '../domain/summary';
+import { dayTotals, lastDays, latest, totalFor } from '../domain/summary';
 import { amountOf } from '../domain/totals';
 import { useRecords } from '../hooks/useRecords';
 import type { BusinessRecord } from '../types/record';
@@ -20,6 +20,7 @@ function detail(record: BusinessRecord) {
 export function Home() {
   const { records, status, reload } = useRecords();
   const date = today();
+  const totals = dayTotals(records, date);
   const week = lastDays(date).map((day) => ({ date: day, total: totalFor(records, 'sale', day) }));
 
   return (
@@ -43,12 +44,12 @@ export function Home() {
           <dl className="mt-6 grid grid-cols-2 gap-3">
             <div className="col-span-2 rounded-2xl bg-action p-4 text-white">
               <dt>Ventes du jour</dt>
-              <dd className="text-4xl font-bold break-words">{money(totalFor(records, 'sale', date))}</dd>
+              <dd className="text-4xl font-bold break-words">{money(totals.sales)}</dd>
             </div>
-            {(['purchase', 'expense'] as const).map((type) => (
-              <div key={type} className="rounded-2xl bg-surface p-4">
-                <dt className="text-sm text-muted">{type === 'purchase' ? 'Achats du jour' : 'Dépenses du jour'}</dt>
-                <dd className="text-xl font-bold break-words">{money(totalFor(records, type, date))}</dd>
+            {([['Marchandises du jour', totals.goods], ['Dépenses du jour', totals.expenses]] as const).map(([label, total]) => (
+              <div key={label} className="rounded-2xl bg-surface p-4">
+                <dt className="text-sm text-muted">{label}</dt>
+                <dd className="text-xl font-bold break-words">{money(total)}</dd>
               </div>
             ))}
           </dl>
