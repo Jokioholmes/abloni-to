@@ -10,3 +10,4 @@ apk-build/keystore.jks
 
 # Assets embarqués (générés par apk-build/build.sh)
 apk-build/assets/
+dist/

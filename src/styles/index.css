@@ -1,0 +1,27 @@
+@import 'tailwindcss';
+
+@theme {
+  --font-sans: 'Inter Variable', system-ui, sans-serif;
+  --color-action: #5b2a6e;
+  --color-selected: #f1e9f4;
+  --color-page: #faf8f5;
+  --color-surface: #ffffff;
+  --color-ink: #201a24;
+  --color-muted: #5f5766;
+  --color-field: #8a8191;
+  --color-success: #1b6b45;
+  --color-error: #a8323a;
+  --color-warning: #9a5b13;
+  --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+  --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink tabular-nums antialiased;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-2 outline-action;
+  }
+}
