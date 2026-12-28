@@ -1,8 +1,22 @@
+import { HashRouter, Route, Routes } from 'react-router';
+import { Layout } from '../components/layout/Layout';
+import { Placeholder } from '../pages/Placeholder';
+
+// HashRouter : le bouton retour d'Android revient à l'écran précédent, sans serveur à configurer.
 export function App() {
   return (
-    <main className="mx-auto max-w-lg px-4 py-8">
-      <h1 className="text-2xl font-bold text-action">ABLONI-To</h1>
-      <p className="mt-2 text-base text-muted">Refonte en cours.</p>
-    </main>
+    <HashRouter>
+      <Routes>
+        <Route element={<Layout />}>
+          <Route index element={<Placeholder title="Accueil" />} />
+          <Route path="historique" element={<Placeholder title="Historique" />} />
+          <Route path="bilans" element={<Placeholder title="Bilans" />} />
+          <Route path="reglages" element={<Placeholder title="Réglages" />} />
+          <Route path="achat" element={<Placeholder title="Nouvel achat" />} />
+          <Route path="depense" element={<Placeholder title="Nouvelle dépense" />} />
+        </Route>
+        <Route path="vente" element={<Placeholder title="Nouvelle vente" />} />
+      </Routes>
+    </HashRouter>
   );
 }
