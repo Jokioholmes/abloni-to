@@ -1,29 +1,18 @@
 import { useCallback, useEffect, useState } from 'react';
 import { type Cart, hasValidPrice, lastPrices, toItems } from '../domain/cart';
 import { today } from '../domain/dates';
+import { newId } from '../domain/id';
 import { itemsTotal } from '../domain/totals';
 import { deleteRecord, getRecords, saveRecord } from '../services/db';
+import { useDraft } from './useDraft';
 
 export interface Notice {
   message: string;
   undoId?: string;
 }
 
-const DRAFT = 'abloni-to:vente';
-
-// Brouillon : un retour arrière involontaire ne doit pas vider le panier.
-function readDraft(): Cart {
-  try {
-    return JSON.parse(sessionStorage.getItem(DRAFT) ?? '{}') ?? {};
-  } catch {
-    return {};
-  }
-}
-
-const newId = () => crypto.randomUUID?.() ?? `${Date.now().toString(36)}-${Math.random().toString(36).slice(2)}`;
-
 export function useSale() {
-  const [cart, setCart] = useState<Cart>(readDraft);
+  const [cart, setCart] = useDraft<Cart>('abloni-to:vente', () => ({}));
   const [prices, setPrices] = useState<Record<string, number>>({});
   const [date, setDate] = useState(today);
   const [saving, setSaving] = useState(false);
@@ -34,14 +23,6 @@ export function useSale() {
       .then((records) => setPrices(lastPrices(records)))
       .catch(() => setNotice({ message: 'Impossible de lire les données de cet appareil.' }));
   }, []);
-
-  useEffect(() => {
-    try {
-      sessionStorage.setItem(DRAFT, JSON.stringify(cart));
-    } catch {
-      // Sans stockage de session, la vente reste utilisable.
-    }
-  }, [cart]);
 
   const changeQuantity = useCallback(
     (category: string, step: 1 | -1) => {
@@ -56,7 +37,7 @@ export function useSale() {
         return next;
       });
     },
-    [prices],
+    [prices, setCart],
   );
 
   const changePrice = useCallback(
@@ -65,7 +46,7 @@ export function useSale() {
         const line = current[category];
         return line ? { ...current, [category]: { ...line, price: price.replace(/\D/g, '') } } : current;
       }),
-    [],
+    [setCart],
   );
 
   const lines = Object.values(cart).filter((line) => line !== undefined);

@@ -1,5 +1,6 @@
 import { Link } from 'react-router';
 import { ArticleTile } from '../components/sale/ArticleTile';
+import { DateWarning } from '../components/ui/DateWarning';
 import { Toast } from '../components/ui/Toast';
 import { categories } from '../data/categories';
 import { today } from '../domain/dates';
@@ -27,11 +28,7 @@ export function NewSale() {
             className="h-12 rounded-lg border border-field bg-surface px-3"
           />
         </header>
-        {sale.date !== today() && (
-          <p className="mt-2 rounded-lg bg-surface p-3 text-sm font-semibold text-warning">
-            Attention : la date n’est pas celle d’aujourd’hui.
-          </p>
-        )}
+        <DateWarning date={sale.date} />
 
         <ul className="mt-4 grid grid-cols-2 items-start gap-3 sm:grid-cols-3">
           {categories.map((category) => (
