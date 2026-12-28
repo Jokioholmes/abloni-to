@@ -1,5 +1,6 @@
 import { HashRouter, Route, Routes } from 'react-router';
 import { Layout } from '../components/layout/Layout';
+import { NewSale } from '../pages/NewSale';
 import { Placeholder } from '../pages/Placeholder';
 
 // HashRouter : le bouton retour d'Android revient à l'écran précédent, sans serveur à configurer.
@@ -15,7 +16,7 @@ export function App() {
           <Route path="achat" element={<Placeholder title="Nouvel achat" />} />
           <Route path="depense" element={<Placeholder title="Nouvelle dépense" />} />
         </Route>
-        <Route path="vente" element={<Placeholder title="Nouvelle vente" />} />
+        <Route path="vente" element={<NewSale />} />
       </Routes>
     </HashRouter>
   );
