@@ -5,6 +5,9 @@ import { createRoot } from 'react-dom/client';
 import { App } from './app/App';
 import './styles/index.css';
 
+// Demande au navigateur de ne pas effacer les données quand le téléphone manque de place.
+navigator.storage?.persist?.().catch(() => {});
+
 const root = document.getElementById('root');
 if (!root) throw new Error('Élément #root introuvable.');
 

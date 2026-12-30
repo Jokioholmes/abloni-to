@@ -15,7 +15,7 @@ npm run build
 
 ## État de la refonte
 
-Le socle, le stockage, la navigation, l’accueil, les trois saisies, l’historique, les bilans et les réglages sont en place. Le cache hors ligne et l'application Android restent à faire. Le script `apk-build/build.sh` ne fonctionne plus avec la nouvelle structure. La version d'origine reste sur la branche `main`.
+Le socle, le stockage, la navigation, l’accueil, les trois saisies, l’historique, les bilans et les réglages sont en place. La version compilée fonctionne hors ligne après une première visite (à tester avec `npm run build` puis `npm run preview`). L'application Android reste à faire. Le script `apk-build/build.sh` ne fonctionne plus avec la nouvelle structure. La version d'origine reste sur la branche `main`.
 
 ## Limites
 
