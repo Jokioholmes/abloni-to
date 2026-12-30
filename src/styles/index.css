@@ -2,15 +2,16 @@
 
 @theme {
   --font-sans: 'Inter Variable', system-ui, sans-serif;
-  --color-action: #5b2a6e;
-  --color-selected: #f1e9f4;
-  --color-page: #faf8f5;
+  --font-title: 'Bricolage Grotesque Variable', system-ui, sans-serif;
+  --color-action: #a81e55;
+  --color-selected: #fbe8ee;
+  --color-page: #fbf7f0;
   --color-surface: #ffffff;
-  --color-ink: #201a24;
-  --color-muted: #5f5766;
-  --color-field: #8a8191;
+  --color-ink: #1e1b3a;
+  --color-muted: #5d5a73;
+  --color-field: #86829a;
   --color-success: #1b6b45;
-  --color-error: #a8323a;
+  --color-error: #b42318;
   --color-warning: #9a5b13;
   --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
   --ease-drawer: cubic-bezier(0.32, 0.72, 0, 1);
@@ -19,6 +20,11 @@
 @layer base {
   body {
     @apply bg-page font-sans text-ink tabular-nums antialiased;
+  }
+
+  h1,
+  h2 {
+    @apply font-title;
   }
 
   :focus-visible {

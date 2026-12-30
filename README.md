@@ -1,4 +1,4 @@
-# ABLONI-To
+# abloni-to
 
 Gestion commerciale hors ligne pour une commerçante au Togo : ventes, ravitaillements, dépenses et bilans. Les opérations restent dans IndexedDB, sur l'appareil.
 
