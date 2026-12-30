@@ -5,6 +5,7 @@ import { money } from '../domain/money';
 import { report } from '../domain/report';
 import { lastDays } from '../domain/summary';
 import { useRecords } from '../hooks/useRecords';
+import { android } from '../services/android';
 
 const periods = () => {
   const end = today();
@@ -91,7 +92,7 @@ export function Reports() {
           <p className="mt-4 text-sm text-muted">
             Les ventes moins les achats ne donnent pas le bénéfice réel : il faudrait connaître le coût des articles vendus.
           </p>
-          <button type="button" onClick={() => window.print()} className="pressable mt-4 min-h-12 rounded-lg border border-field bg-surface px-4 font-semibold print:hidden">
+          <button type="button" onClick={() => (android() ? android()?.print() : window.print())} className="pressable mt-4 min-h-12 rounded-lg border border-field bg-surface px-4 font-semibold print:hidden">
             Imprimer ou enregistrer en PDF
           </button>
         </>

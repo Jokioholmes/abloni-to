@@ -24,7 +24,7 @@ export function Settings() {
       const records = await getRecords();
       if (kind === 'json') download(`abloni-sauvegarde-${today()}.json`, toJson(records), 'application/json');
       else download(`abloni-operations-${today()}.csv`, toCsv(records), 'text/csv;charset=utf-8');
-      setNotice({ message: 'Fichier préparé. Vérifiez vos téléchargements.' });
+      setNotice({ message: 'Fichier préparé. Vérifiez l’endroit où il est enregistré.' });
     } catch {
       setError('Export impossible. Réessayez.');
     }
